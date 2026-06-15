@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pokemon Stats</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color:#f4f4f4;
+            margin:0;
+            padding:30px;
+            text-align:center;
+        }
+
+        h2{
+            color:#2c3e50;
+            margin-bottom:20px;
+        }
+
+        input{
+            padding:10px;
+            width:250px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:16px;
+        }
+
+        button{
+            padding:10px 15px;
+            background-color:#3498db;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background-color:#2980b9;
+        }
+
+        #result{
+            margin:30px auto;
+            width:320px;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        #result img{
+            width:180px;
+            height:180px;
+        }
+
+        .stats{
+            text-align:left;
+            margin-top:15px;
+            line-height:1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Pokemon Stats</h2>
+
+    <input
+        type="text"
+        id="pokemon"
+        placeholder="Enter Pokemon name"
+    >
+
+    <button onclick="getPokemon()">
+        Show Pokemon
+    </button>
+
+    <div id="result"></div>
+
+<script>
+
+async function getPokemon(){
+
+    let name =
+    document.getElementById("pokemon").value.toLowerCase();
+
+    let response = await fetch(
+        "https://pokeapi.co/api/v2/pokemon/" + name
+    );
+
+    if(response.ok == false){
+
+        document.getElementById("result").innerHTML =
+        "<h3>Pokemon not found!</h3>";
+
+        return;
+    }
+
+    let data = await response.json();
+
+    let stats = "";
+
+    for(let i=0;i<5;i++){
+
+        stats +=
+        "<div>" +
+        "<strong>" + data.stats[i].stat.name + "</strong>" +
+        " : " +
+        data.stats[i].base_stat +
+        "</div>";
+    }
+
+    document.getElementById("result").innerHTML =
+
+    `<img src="${data.sprites.front_default}">
+     <h3>${data.name.toUpperCase()}</h3>
+
+     <div class="stats">
+        ${stats}
+     </div>`;
+}
+
+</script>
+
+</body>
+</html>
